@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - ERP Estoque</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Bibliotecas Exportação -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div style="color: white;" class="logo">
+                <i class="ph ph-storefront"></i> Mendes Açougue Estoque
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html"><i class="ph ph-squares-four"></i> Dashboard</a>
+                <a href="produtos.html" class="active"><i class="ph ph-package"></i> Produtos</a>
+            </nav>
+            <button id="btnLogout" class="btn-logout"><i class="ph ph-sign-out"></i> Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Gestão de Produtos</h1>
+                <div class="actions">
+                    <input type="file" id="importExcel" accept=".xlsx, .xls" style="display: none;">
+                    <button class="btn btn-outline" onclick="document.getElementById('importExcel').click()"><i class="ph ph-upload-simple"></i> Importar Excel</button>
+                    <button class="btn btn-outline" onclick="exportExcel()"><i class="ph ph-download-simple"></i> Exportar Excel</button>
+                    <button class="btn btn-outline" onclick="exportPDF()"><i class="ph ph-file-pdf"></i> PDF</button>
+                    <button class="btn btn-primary" onclick="openModal()"><i class="ph ph-plus"></i> Novo Produto</button>
+                </div>
+            </header>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Pesquisar por nome ou categoria...">
+                </div>
+                <select id="filterStatus" class="select-box">
+                    <option value="all">Todos os Status</option>
+                    <option value="expired">Vencidos (Vermelho)</option>
+                    <option value="today">Vence Hoje (Laranja)</option>
+                    <option value="7days">Até 7 dias (Laranja)</option>
+                    <option value="30days">Até 30 dias (Amarelo)</option>
+                    <option value="good">Mais de 30 dias (Verde)</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table id="produtosTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('nome')">Produto <i class="ph ph-arrows-down-up"></i></th>
+                            <th>Categoria</th>
+                            <th>Estoque</th>
+                            <th onclick="sortTable('validade')">Validade <i class="ph ph-arrows-down-up"></i></th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Linhas geradas via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Produto -->
+    <div id="modalProduto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Cadastrar Produto</h2>
+                <button class="close-btn" onclick="closeModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="formProduto" class="form">
+                <input type="hidden" id="prodId">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Nome do Produto</label>
+                        <input type="text" id="prodNome" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Categoria</label>
+                        <select id="prodCategoria" required>
+                            <option value="Bebidas">Bebidas</option>
+                            <option value="Carnes">Carnes</option>
+                            <option value="Temperos">Temperos</option>
+                            <option value="Laticínios">Laticínios</option>
+                            <option value="Massas">Massas</option>
+                            <option value="Grãos">Grãos</option>
+                            <option value="Doces">Doces</option>
+                            <option value="Bolachas">Bolachas</option>
+                            <option value="Conservas">Conservas</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Quantidade</label>
+                        <input type="number" step="0.01" id="prodQtd" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Unidade</label>
+                        <select id="prodUnidade" required>
+                            <option value="Kg">Kg</option>
+                            <option value="Unidade">Unidade</option>
+                            <option value="Pacote">Pacote</option>
+                            <option value="Caixa">Caixa</option>
+                            <option value="Litro">Litro</option>
+                            <option value="Lata">Lata</option>
+                            <option value="Garrafa">Garrafa</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Data de Validade</label>
+                        <input type="date" id="prodValidade" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Observações</label>
+                    <textarea id="prodObs" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Produto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script src="produtos.js"></script>
+</body>
+</html>

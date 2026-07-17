@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ERP Estoque</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <i class="ph ph-storefront text-red"></i>
+            <h2>Açougue & Mercearia</h2>
+            <p>Controle de Estoque e Validade</p>
+        </div>
+        <form id="loginForm" class="form">
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" id="email" required placeholder="Digite seu e-mail">
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="password" required placeholder="Digite sua senha">
+            </div>
+            <p id="loginError" class="error-msg"></p>
+            <button type="submit" class="btn btn-primary w-full">Entrar</button>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

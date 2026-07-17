@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta - ERP Estoque</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <i class="ph ph-user-plus text-red"></i>
+            <h2>Cadastrar Usuário</h2>
+            <p>Crie o primeiro acesso ao sistema</p>
+        </div>
+        <form id="registroForm" class="form">
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" id="regEmail" required placeholder="Digite o e-mail do funcionário">
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="regPassword" required placeholder="Crie uma senha (min. 6 caracteres)">
+            </div>
+            <p id="registroError" class="error-msg" style="color: var(--red); font-size: 14px; margin-top: 5px;"></p>
+            <p id="registroSuccess" style="color: var(--green); font-size: 14px; margin-top: 5px;"></p>
+            
+            <button type="submit" class="btn btn-primary w-full">Criar Conta</button>
+        </form>
+        <div style="margin-top: 20px;">
+            <a href="login.html" style="color: var(--gray-600); text-decoration: none; font-size: 14px;">Já tem uma conta? Voltar ao Login</a>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="registro.js"></script>
+</body>
+</html>

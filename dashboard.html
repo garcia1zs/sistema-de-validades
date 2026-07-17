@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mendes Açougue Estoque</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div style="color: white;" class="logo">
+                <i class="ph ph-storefront"></i> Mendes Açougue Estoque
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html" class="active"><i class="ph ph-squares-four"></i> Dashboard</a>
+                <a href="produtos.html"><i class="ph ph-package"></i> Produtos</a>
+            </nav>
+            <button id="btnLogout" class="btn-logout"><i class="ph ph-sign-out"></i> Sair</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <i class="ph ph-user-circle"></i> <span id="userName">Usuário</span>
+                </div>
+            </header>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="ph ph-package"></i></div>
+                    <div class="card-info">
+                        <h3>Total de Produtos</h3>
+                        <p id="totalProdutos">0</p>
+                    </div>
+                </div>
+                <div class="card card-red">
+                    <div class="card-icon"><i class="ph ph-warning-circle"></i></div>
+                    <div class="card-info">
+                        <h3>Vencidos</h3>
+                        <p id="totalVencidos">0</p>
+                    </div>
+                </div>
+                <div class="card card-orange">
+                    <div class="card-icon"><i class="ph ph-clock"></i></div>
+                    <div class="card-info">
+                        <h3>Vencem em 7 Dias</h3>
+                        <p id="total7Dias">0</p>
+                    </div>
+                </div>
+                <div class="card card-yellow">
+                    <div class="card-icon"><i class="ph ph-calendar-warning"></i></div>
+                    <div class="card-info">
+                        <h3>Vencem em 30 Dias</h3>
+                        <p id="total30Dias">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Produtos por Categoria</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Status de Validade</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
